@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from "express";
+import cors from "cors";
 import session from "express-session";
 import authRouter from "./routers/authRouter.js";
 import usersRouter from "./routers/usersRouter.js";
@@ -7,6 +8,12 @@ import exercisesRouter from "./routers/exercisesRouter.js";
 import sessionsRouter from "./routers/sessionsRouter.js";
 
 const app = express();
+
+app.use(cors({
+  origin:"http://localhost:5173",
+  credentials: true
+}));
+
 app.use(express.json());
 
 app.use(session({
