@@ -1,9 +1,9 @@
-import bcrypt from "bcrypt";
-import db from "../database/connection.js";
 import { Router } from "express";
+import db from "../database/connection.js";
+import bcrypt from "bcrypt";
+import { sendSignupEmail } from "../util/emailUtil.js";
 
 const router = Router();
-
 
 export function isAuthenticated(req, res, next) {
   if (!req.session.user) {
