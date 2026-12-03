@@ -21,7 +21,23 @@ router.post("/api/register", async (req, res) => {
   }
 });
 
-router.post("/api/login", (req, res) => {});
+router.post("/api/login", async (req, res) => {
+  const { email, password } = req.body || {};
+
+  if (!email || !password) {
+    return res.status(400).send({ errorMessage: "Email and password are required" });
+  }
+
+  const user = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    return res.status(401).send({ errorMessage: "Wrong email or password" });
+  }
+
+  req.session.user = { id: user.id, email: user.email };
+  res.send({ data: req.session.user });
+});
+
 
 router.post("/api/logout", (req, res) => {});
 
