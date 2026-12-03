@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from "express";
 import authRouter from "./routers/authRouter.js";
 import usersRouter from "./routers/usersRouter.js";
