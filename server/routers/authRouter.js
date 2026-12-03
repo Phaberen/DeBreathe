@@ -38,7 +38,11 @@ router.post("/api/login", async (req, res) => {
   res.send({ data: req.session.user });
 });
 
+router.post("/api/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.send({ data: "Logged out" });
+  });
+});
 
-router.post("/api/logout", (req, res) => {});
 
 export default router;
