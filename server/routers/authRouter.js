@@ -4,7 +4,22 @@ import { Router } from "express";
 
 const router = Router();
 
-router.post("/api/register", (req, res) => {});
+router.post("/api/register", async (req, res) => {
+  const { email, password } = req.body || {};
+
+  if (!email || !password) {
+    return res.status(400).send({ errorMessage: "Email and password are required" });
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 14);
+
+  try {
+    db.prepare("INSERT INTO users (email, password) VALUES (?, ?)").run(email, hashedPassword);
+    res.status(201).send({ data: "User created" });
+  } catch {
+    res.status(409).send({ errorMessage: "Email is already in use" });
+  }
+});
 
 router.post("/api/login", (req, res) => {});
 
