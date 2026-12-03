@@ -16,6 +16,8 @@ app.use(session({
   cookie: { secure: false}
 }));
 
+
+
 app.use(authRouter);
 app.use(usersRouter);
 app.use(exercisesRouter);
