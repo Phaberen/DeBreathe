@@ -4,6 +4,15 @@ import { Router } from "express";
 
 const router = Router();
 
+
+export function isAuthenticated(req, res, next) {
+  if (!req.session.user) {
+    return res.status(401).send({ errorMessage: "You must be logged in" });
+  }
+  next();
+}
+
+
 router.post("/api/register", async (req, res) => {
   const { email, password } = req.body || {};
 
