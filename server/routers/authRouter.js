@@ -53,5 +53,9 @@ router.post("/api/logout", (req, res) => {
   });
 });
 
+router.get("/api/me", isAuthenticated, (req, res) => {
+  res.send({ data: req.session.user });
+});
+
 
 export default router;
